@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">
+        <h2>自定义指令</h2>
+        <h3>鼠标移入时，背景色变为红色</h3>
+        <div v-color="'red'">鼠标移入时，背景色变为红色</div>       
+        <h3>鼠标移入时，背景色变为绿色</h3>
+        <div v-color="'green'">鼠标移入时，背景色变为绿色</div>
+    </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+        <script>
+            new Vue({
+                el: '#app',
+                data: {
+                    message: 'Hello Vue!'
+                }
+            });
+            Vue.directive('color', {
+                bind(el, binding) {
+                    el.style.backgroundColor = 'white';
+                    el.addEventListener('mouseover', () => {
+                        el.style.backgroundColor = binding.value;
+                    });
+                    el.addEventListener('mouseout', () => {
+                        el.style.backgroundColor = 'white';
+                    });
+                }
+            });
+        </script>
+</body>
+</html>

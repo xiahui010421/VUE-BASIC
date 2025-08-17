@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">
+        <h3>你好，{{name}}</h3>
+        <h3>地址：{{info.address}}</h3>
+        <h3>手机号：{{info.phone}}</h3>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script>
+            const x = new Vue({
+            el:'#root',
+            data:{
+                name:'xiahui',
+                info:{
+                    address:'shanghai',
+                    phone:'13888888888'
+                }
+            }
+            
+        })
+    </script>
+</body>
+</html>

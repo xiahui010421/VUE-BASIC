@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">
+        <h1>hello vue</h1>
+        <!-- 插值表达式 -->
+        <h2>{{name}}</h2>
+        <p>{{age}}</p>
+        <p>{{sex}}</p>
+        <p>{{hobby}}</p>
+        <p>{{info.address}}</p>
+        <p>{{info.phone}}</p>
+        <p>{{date.now()}}</p>
+
+    </div>
+    <!-- //引入vue2 -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js">
+        Vue.config.productionTip = false
+    </script>
+    <!-- <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script> -->
+    <script>
+        //创建vm实例-------------多个实例对应多个容器------------ 1-1
+        new Vue({
+            el: '#root',//用于指定vue的哪个容器，通常为css选择器的
+            data:{
+                name:'xiahui',
+                age:18,
+                sex:'男',
+                hobby:['coding','reading','singing'],
+                info:{
+                    address:'shanghai',
+                    phone:'13888888888'
+                }
+            }
+
+        })
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">
+        <p>事件绑定</p>
+        <button v-on:click="handleClick">点击事件</button>
+        <button v-on:click="hello">点击事件2</button>
+        <button v-on:click="hello2(66,$event)">点击事件3</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script>
+        const vm = new Vue({
+            el:'#root',
+            data:{
+                name:'xiahui'
+            },
+            methods:{
+                handleClick(event){
+                    alert('hello vue')
+                    console.log(event)
+                },
+                hello(event){
+                    alert('hello '+this.name)
+                    console.log(event.target)
+                },
+                hello2(num,event){
+                    alert('hello '+this.name+num)
+                    console.log(event)
+                }
+            }
+        })
+    </script>
+</body>
+</html>

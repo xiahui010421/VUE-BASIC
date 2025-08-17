@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">
+        姓：<input type="text" v-model=firstname><br> <br>
+        名：<input type="text" v-model=lastname><br> <br>
+        姓名：<h2>{{fullname}}</h2>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script>
+        const vm = new Vue({
+            el:'#root',
+            data:{
+                firstname:'xia',
+                lastname:'hui',
+
+            },
+            computed:{
+                // fullname(){
+                //     return this.firstname+ '-' +this.lastname
+                // }
+                //get 什么时候调用：初次使用 ， 变化
+                fullname:{
+                    get(){
+                        console.log('get')
+                        return this.firstname + ' ' + this.lastname
+                    },
+                    //set 什么时候调用，当full name被修改时
+                    set(value){
+                        console.log('set',value)
+                        const arr = value.split('-')
+                        this.firstname = arr[0]
+                        this.lastname = arr[1]
+                    }
+                }
+            }
+        })
+    </script>
+</body>
+</html>

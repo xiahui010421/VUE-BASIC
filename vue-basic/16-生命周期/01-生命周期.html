@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- <h1>生命周期</h1> -->
+    <!-- <p>Vue 实例在创建过程中会经历一系列的初始化过程，这些过程被称为生命周期。Vue 的生命周期分为以下几个阶段：</p>
+    <ul>
+        <li>创建阶段：包括实例的初始化、数据观测、事件配置等。</li>
+        <li>挂载阶段：将模板编译成渲染函数，并将其挂载到 DOM 上。</li>
+        <li>更新阶段：当数据变化时，Vue 会重新渲染组件。</li>
+        <li>销毁阶段：组件被销毁时，清理相关的事件监听和数据绑定。</li>
+    </ul>
+    <p>每个阶段都有对应的钩子函数，可以在这些钩子函数中执行特定的逻辑。</p> -->
+    <div id="root">
+        <h2>当前的值是：{{ n }}</h2>
+        <button @click="add">n++</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+    <script>
+        new Vue({
+            el: '#root',
+            data: {
+                n: 1,
+            },
+            methods: {
+                add() {
+                    this.n++;
+                }
+            },
+            beforeCreate() {
+                console.log('beforeCreate: 实例刚被创建，数据观测和事件配置尚未完成。');
+                console.log(this);
+                debugger;
+                
+            },
+            created() {
+                console.log('created: 实例已创建，数据观测和事件配置已完成。');
+            },
+            beforeMount() {
+                console.log('beforeMount: 模板编译成渲染函数，尚未挂载到 DOM 上。');
+            },
+            mounted() {
+                console.log('mounted: 实例已挂载到 DOM 上，组件已渲染。');
+            },
+            beforeUpdate() {
+                console.log('beforeUpdate: 数据变化，组件尚未重新渲染。');
+            },
+            updated() {
+                console.log('updated: 组件已重新渲染。');
+            },
+            beforeDestroy() {
+                console.log('beforeDestroy: 组件即将被销毁。');
+            },
+            destroyed() {
+                console.log('destroyed: 组件已被销毁。');
+            }
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div id="root">
+        <h2>姓名:{{name}}</h2>
+        <h2>年龄:{{age}}</h2>
+        <h2>爱好:{{hobby}}</h2>
+        <button @click="age=100">修改年龄</button>
+        <button @click="hobby.唱歌='弹钢琴'">修改爱好</button>
+        <button @click="friends[1]='王芳'">修改好友</button>    
+        <h2>好友:{{friends}}</h2>
+        <button @click="changeFriends">修改好友</button>
+        <button @click="changeFriends2">修改好友2</button>
+        <button @click="changeFriends3">修改好友3</button>
+        <button @click="changeFriends4">修改好友4</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js">
+        Vue.config.productionTip = false
+    </script>
+    <script>
+        const vm = new Vue({
+            el:'#root',
+            data:{
+                name:'张三',
+                age:18,
+                hobby:{
+                    唱歌:'弹吉他',
+                    跳舞:'跳rap',
+                    运动:'篮球',
+                },
+                friends:['张三','李四','王五'],
+                friends2:['张三','李四','王五'],
+            },
+            // 监测数据的变化
+            watch:{
+                // 监测name的数据的变化
+                name(newValue,oldValue){
+                    console.log('name的数据发生了变化',newValue,oldValue)
+                },
+                // 监测age的数据的变化
+                age(newValue,oldValue){
+                    console.log('age的数据发生了变化',newValue,oldValue)
+                },
+                // 监测hobby的数据的变化
+                hobby(newValue,oldValue){
+                    console.log('hobby的数据发生了变化',newValue,oldValue)
+                },
+                // 监测hobby.唱歌的数据的变化
+                'hobby.唱歌'(newValue,oldValue){
+                    console.log('hobby.唱歌的数据发生了变化',newValue,oldValue)
+                },
+                // 监测hobby.跳舞的数据的变化
+                'hobby.跳舞'(newValue,oldValue){
+                    console.log('hobby.跳舞的数据发生了变化',newValue,oldValue)
+                },
+                // 监测hobby.运动的数据的变化
+                'hobby.运动'(newValue,oldValue){
+                    console.log('hobby.运动的数据发生了变化',newValue,oldValue)
+                },
+
+            },
+            methods:{
+                changeFriends(){
+                    this.friends[0]='王芳'
+                },
+                changeFriends2(){
+                    this.friends2[0]='王芳'
+                },
+                changeFriends3(){
+                    this.friends2=[1,2,3]
+                },
+                changeFriends4(){
+                    this.friends2.push('赵六')
+                }
+            }
+        })
+    </script>
+</body>
+</html>

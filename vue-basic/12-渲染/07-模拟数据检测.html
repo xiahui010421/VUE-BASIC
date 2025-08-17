@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vue-setter</title>
+</head>
+<body>
+    <div id="root">
+        <h2>姓名:{{name}}</h2>
+        <h2>年龄:{{age}}</h2>
+        <button>修改姓名</button>
+        <button>修改年龄</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js">
+        Vue.config.productionTip = false
+    </script>
+    <script>
+        const vm = new Vue({
+            el:'#root',
+            data:{
+                name:'张三',
+                age:18,
+            },
+            methods:{
+                changeName(){
+                    this.name = '李四'
+                },
+                changeAge(){
+                    this.age = 20
+                },
+                changeNameAndAge(){
+                    this.name = '王五'
+                    this.age = 21
+                    // this.$set(this,'name','赵六')
+                    // this.$set(this,'age',22)
+                    // 错误的 没有在实例上添加属性  不能使用
+                    // this.name = '赵六'
+                    // this.age = 22
+                    // 正确的
+                    // Vue.set(this,'name','赵六')
+                    // Vue.set(this,'age',22)
+                    // 错误的
+                    // this.$set(this,'hobby','唱歌')
+                    // 正确的
+                    Vue.set(this.hobby,'唱歌','弹钢琴')
+                    // 错误的
+                    // this.hobby = '跳舞'
+                    Vue.set(this.hobby,'跳舞','跳rap')
+                }
+            }
+        })
+        vm.$set(vm,'hobby',{
+            唱歌:'弹吉他',
+            跳舞:'跳rap',
+            运动:'篮球',
+        })
+    </script>
+</body>
+</html>

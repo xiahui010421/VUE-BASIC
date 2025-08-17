@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root">
+        <h2>{{person.name}}-{{person.age}}</h2>
+        <button @click="changeName">改名</button>
+        <button @click="changeAge">改年龄</button>
+        <button @click="changeNameAndAge">改名且改年龄</button>
+    </div>
+    //object 
+    <script>
+        const vm = new Vue({
+            el:'#root',
+            data:{
+                person:{
+                    name:'张三',
+                    age:18,
+                },
+            },
+            methods:{
+                changeName(){
+                    this.person.name = '李四'
+                },
+                changeAge(){
+                    this.person.age = 20
+                },
+                changeNameAndAge(){
+                    this.person.name = '王五'
+                    this.person.age = 21
+                }
+            }
+        })
+
+
+        //
+    </script>
+</body>
+</html>
